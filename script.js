@@ -1,5 +1,37 @@
 // Ahmad Hassan — portfolio site interactions
 
+// Subtle custom cursor (desktop, fine pointers only)
+(function () {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var dot = document.querySelector('.cursor-dot');
+  var ring = document.querySelector('.cursor-ring');
+  if (!dot || !ring) return;
+  document.body.classList.add('custom-cursor');
+  var mx = -100, my = -100, rx = -100, ry = -100;
+  document.addEventListener('mousemove', function (e) {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px';
+    dot.style.top = my + 'px';
+  });
+  (function loop() {
+    rx += (mx - rx) * 0.16;
+    ry += (my - ry) * 0.16;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a, button, .work-card, select, input, textarea').forEach(function (el) {
+    el.addEventListener('mouseenter', function () { ring.classList.add('grow'); });
+    el.addEventListener('mouseleave', function () { ring.classList.remove('grow'); });
+  });
+})();
+
+// Stagger reveal delays inside grids
+document.querySelectorAll('.services-grid .reveal, .portfolio-grid .reveal').forEach(function (el, i) {
+  el.style.transitionDelay = ((i % 3) * 90) + 'ms';
+});
+
 // Mobile nav
 var navToggle = document.querySelector('.nav-toggle');
 var navLinks = document.querySelector('.nav-links');
@@ -99,15 +131,84 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') closeVideo();
 });
 
-// Contact form: show a thank-you note after FormSubmit redirects back with ?sent=1
-var params = new URLSearchParams(window.location.search);
-if (params.get('sent') === '1') {
-  var ok = document.getElementById('form-success');
-  if (ok) {
-    ok.classList.add('show');
-    ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+// Testimonials: auto-rotating carousel, one at a time, looping
+(function () {
+  var cards = document.querySelectorAll('#testi-stage .testi-card');
+  var dotsWrap = document.getElementById('testi-dots');
+  if (!cards.length || !dotsWrap) return;
+  var idx = 0, timer = null;
+  cards.forEach(function (_, i) {
+    var d = document.createElement('button');
+    d.className = 'testi-dot' + (i === 0 ? ' active' : '');
+    d.type = 'button';
+    d.setAttribute('aria-label', 'Show testimonial ' + (i + 1));
+    d.addEventListener('click', function () { show(i); restart(); });
+    dotsWrap.appendChild(d);
+  });
+  var dots = dotsWrap.querySelectorAll('.testi-dot');
+  function show(i) {
+    idx = (i + cards.length) % cards.length;
+    cards.forEach(function (c, j) { c.classList.toggle('active', j === idx); });
+    dots.forEach(function (d, j) { d.classList.toggle('active', j === idx); });
   }
-}
+  function restart() {
+    clearInterval(timer);
+    timer = setInterval(function () { show(idx + 1); }, 5000);
+  }
+  document.getElementById('testi-prev').addEventListener('click', function () { show(idx - 1); restart(); });
+  document.getElementById('testi-next').addEventListener('click', function () { show(idx + 1); restart(); });
+  var stage = document.getElementById('testi-stage');
+  stage.addEventListener('mouseenter', function () { clearInterval(timer); });
+  stage.addEventListener('mouseleave', restart);
+  restart();
+})();
+
+// Contact form: send via FormSubmit AJAX so the visitor stays on the page
+// and gets a clear success / failure message. Delivery to Gmail still
+// requires the one-time FormSubmit activation for this address.
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  var btn = document.getElementById('form-submit-btn');
+  var okBox = document.getElementById('form-success');
+  var errBox = document.getElementById('form-error');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    okBox.classList.remove('show');
+    errBox.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    var data = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      project_type: form.project_type.value,
+      message: form.message.value.trim(),
+      _subject: 'New project enquiry — Ahmad Hassan website',
+      _template: 'table',
+      _captcha: 'false',
+      _honey: ''
+    };
+    fetch('https://formsubmit.co/ajax/ahmadhassan.freelancing@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
+      .then(function (res) { if (!res.ok) throw new Error('send failed'); return res.json(); })
+      .then(function () {
+        form.reset();
+        okBox.classList.add('show');
+        okBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function () {
+        errBox.style.display = 'block';
+        errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = 'Send Message';
+      });
+  });
+})();
 
 // Footer year
 var yearEl = document.getElementById('year');

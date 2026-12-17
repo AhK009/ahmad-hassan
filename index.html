@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
 
 <!-- ============ NAV ============ -->
 <nav class="nav">
@@ -69,9 +71,9 @@
       <div class="tools">
         <h3>Tools I edit with</h3>
         <div class="tool-tags">
-          <span><i>&#9670;</i>Adobe Premiere Pro</span>
-          <span><i>&#9670;</i>Adobe After Effects</span>
-          <span><i>&#9670;</i>DaVinci Resolve</span>
+          <span><span class="tool-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg" alt="Adobe Premiere Pro logo" loading="lazy" onerror="this.parentElement.textContent='Pr'"></span>Adobe Premiere Pro</span>
+          <span><span class="tool-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg" alt="Adobe After Effects logo" loading="lazy" onerror="this.parentElement.textContent='Ae'"></span>Adobe After Effects</span>
+          <span><span class="tool-logo"><img src="https://cdn.simpleicons.org/davinciresolve/233A51" alt="DaVinci Resolve logo" loading="lazy" onerror="this.parentElement.textContent='Dr'"></span>DaVinci Resolve</span>
         </div>
       </div>
     </div>
@@ -88,27 +90,35 @@
     </div>
     <div class="services-grid">
       <article class="service-card reveal">
+        <span class="service-num">01</span>
         <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg></div>
         <h3>Documentary Editing</h3>
         <p>Long-form stories cut with patience and structure &mdash; interviews, B-roll and narrative flow that keep the audience watching.</p>
+        <div class="service-points"><span>Interviews</span><span>B-roll</span><span>Narrative flow</span></div>
         <p class="includes">Includes colour grading &amp; advanced sound design</p>
       </article>
       <article class="service-card reveal">
+        <span class="service-num">02</span>
         <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg></div>
         <h3>Long &amp; Short-Form Content</h3>
         <p>YouTube videos, talking-head content, Reels and Shorts &mdash; edited for retention, with captions, motion graphics and punch-ins where they help.</p>
+        <div class="service-points"><span>Captions</span><span>Motion graphics</span><span>Retention edits</span></div>
         <p class="includes">Includes colour grading &amp; advanced sound design</p>
       </article>
       <article class="service-card reveal">
+        <span class="service-num">03</span>
         <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-7-7 18-2.5-7.5L3 11z"/></svg></div>
         <h3>Commercial Ads</h3>
         <p>Sharp, brand-ready ads built to sell &mdash; clear message, strong hook in the first seconds, and a finish that looks premium.</p>
+        <div class="service-points"><span>Hook-first</span><span>Brand-ready</span><span>Premium finish</span></div>
         <p class="includes">Includes colour grading &amp; advanced sound design</p>
       </article>
       <article class="service-card reveal">
+        <span class="service-num">04</span>
         <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
         <h3>Short Film Editing</h3>
         <p>Narrative editing for short films &mdash; rhythm, emotion and timing, with a colour and sound finish that suits the story.</p>
+        <div class="service-points"><span>Rhythm</span><span>Emotion</span><span>Colour &amp; sound</span></div>
         <p class="includes">Includes colour grading &amp; advanced sound design</p>
       </article>
     </div>
@@ -211,22 +221,27 @@
       <h2>Testimonials</h2>
       <p>What clients and collaborators say about working with me.</p>
     </div>
-    <div class="testi-grid">
-      <article class="testi-card reveal">
+    <div class="testi-stage reveal" id="testi-stage">
+      <article class="testi-card active">
         <div class="quote-mark">&ldquo;</div>
         <blockquote>He worked with our agency and quickly became someone we could rely on. He understands creative direction and consistently delivers quality work without needing much guidance.</blockquote>
         <div class="testi-who"><b>Talal Qureshi</b><span>Agency Owner</span></div>
       </article>
-      <article class="testi-card reveal">
+      <article class="testi-card">
         <div class="quote-mark">&ldquo;</div>
         <blockquote>What I really like about his editing is the attention to detail. He knows how to make a simple talking-head video engaging without overdoing the effects.</blockquote>
         <div class="testi-who"><b>Nishant Patel</b><span>Content Creator</span></div>
       </article>
-      <article class="testi-card reveal">
+      <article class="testi-card">
         <div class="quote-mark">&ldquo;</div>
         <blockquote>Great experience overall. Quick turnaround, smooth communication, and the edits always match the style I'm looking for.</blockquote>
         <div class="testi-who"><b>James Mitchell</b><span>Content Creator</span></div>
       </article>
+    </div>
+    <div class="testi-nav reveal">
+      <button class="testi-arrow" id="testi-prev" type="button" aria-label="Previous testimonial">&#8249;</button>
+      <div class="testi-dots" id="testi-dots"></div>
+      <button class="testi-arrow" id="testi-next" type="button" aria-label="Next testimonial">&#8250;</button>
     </div>
   </div>
 </section>
@@ -248,13 +263,13 @@
       </div>
     </div>
 
-    <form class="contact-form reveal" action="https://formsubmit.co/ahmadhassan.freelancing@gmail.com" method="POST">
+    <form class="contact-form reveal" id="contact-form" action="https://formsubmit.co/ahmadhassan.freelancing@gmail.com" method="POST">
       <div class="form-success" id="form-success">Thanks &mdash; your message was sent. I&rsquo;ll get back to you soon.</div>
+      <div class="form-error" id="form-error" style="display:none; background: rgba(220, 80, 80, 0.12); border: 1px solid rgba(220, 80, 80, 0.5); border-radius: 12px; padding: 16px; margin-bottom: 16px; font-weight: 600;">That didn&rsquo;t send &mdash; please email me directly at <a href="mailto:ahmadhassan.freelancing@gmail.com" style="color:#e8c766">ahmadhassan.freelancing@gmail.com</a> or message me on <a href="https://wa.me/923290602545" target="_blank" rel="noopener" style="color:#e8c766">WhatsApp</a>.</div>
       <input type="hidden" name="_subject" value="New project enquiry — Ahmad Hassan website">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://ahk009.github.io/ahmad-hassan/?sent=1#contact">
-      <input type="text" name="_honey" style="display:none">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <div class="form-row">
         <div class="field">
           <label for="f-name">Your name</label>
@@ -281,7 +296,7 @@
         <label for="f-msg">Tell me about your project</label>
         <textarea id="f-msg" name="message" required placeholder="What are you making, when do you need it, and what style do you have in mind?"></textarea>
       </div>
-      <button class="btn" type="submit" style="width:100%">Send Message</button>
+      <button class="btn" id="form-submit-btn" type="submit" style="width:100%">Send Message</button>
       <p class="form-note">Your message is sent straight to my email &mdash; no account needed. I usually reply within a day.</p>
     </form>
   </div>
