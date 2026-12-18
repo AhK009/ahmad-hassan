@@ -34,6 +34,7 @@
 
 <!-- ============ HOME ============ -->
 <header class="hero" id="home">
+  <div class="hero-marquee" aria-hidden="true"><span>VIDEO EDITOR &mdash; COLOR GRADING &mdash; SOUND DESIGN &mdash; MOTION GRAPHICS &mdash; DOCUMENTARIES &mdash; COMMERCIALS &mdash;&nbsp;</span><span>VIDEO EDITOR &mdash; COLOR GRADING &mdash; SOUND DESIGN &mdash; MOTION GRAPHICS &mdash; DOCUMENTARIES &mdash; COMMERCIALS &mdash;&nbsp;</span></div>
   <div class="container hero-grid">
     <div>
       <span class="eyebrow">Video Editor &mdash; Pakistan</span>
@@ -52,9 +53,17 @@
     </div>
     <div class="hero-photo">
       <img src="portrait.jpg" alt="Ahmad Hassan — Video Editor">
+      <div class="hero-chip chip-1"><span class="chip-dot"></span>Color Grading</div>
+      <div class="hero-chip chip-2"><span class="chip-dot"></span>Premiere Pro</div>
+      <div class="hero-chip chip-3"><span class="chip-dot"></span>Sound Design</div>
       <div class="hero-badge"><b>Available for work</b><span>Documentaries &middot; Ads &middot; Short Films</span></div>
+      <div class="edit-timeline" aria-hidden="true">
+        <div class="tl-clip c1"></div><div class="tl-clip c2"></div><div class="tl-clip c3"></div><div class="tl-clip c4"></div>
+        <div class="tl-playhead"></div>
+      </div>
     </div>
   </div>
+  <a href="#about" class="scroll-hint" aria-label="Scroll to About">&#8595;</a>
 </header>
 
 <!-- ============ ABOUT ============ -->
@@ -71,9 +80,9 @@
       <div class="tools">
         <h3>Tools I edit with</h3>
         <div class="tool-tags">
-          <span><span class="tool-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg" alt="Adobe Premiere Pro logo" loading="lazy" onerror="this.parentElement.textContent='Pr'"></span>Adobe Premiere Pro</span>
-          <span><span class="tool-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg" alt="Adobe After Effects logo" loading="lazy" onerror="this.parentElement.textContent='Ae'"></span>Adobe After Effects</span>
-          <span><span class="tool-logo"><img src="https://cdn.simpleicons.org/davinciresolve/233A51" alt="DaVinci Resolve logo" loading="lazy" onerror="this.parentElement.textContent='Dr'"></span>DaVinci Resolve</span>
+          <span><span class="tool-logo"><img src="assets/premiere.svg" alt="Adobe Premiere Pro logo" loading="lazy" onerror="this.parentElement.textContent='Pr'"></span>Adobe Premiere Pro</span>
+          <span><span class="tool-logo"><img src="assets/aftereffects.svg" alt="Adobe After Effects logo" loading="lazy" onerror="this.parentElement.textContent='Ae'"></span>Adobe After Effects</span>
+          <span><span class="tool-logo"><img src="assets/davinci.svg" alt="DaVinci Resolve logo" loading="lazy" onerror="this.parentElement.textContent='Dr'"></span>DaVinci Resolve</span>
         </div>
       </div>
     </div>
@@ -263,13 +272,13 @@
       </div>
     </div>
 
-    <form class="contact-form reveal" id="contact-form" action="https://formsubmit.co/ahmadhassan.freelancing@gmail.com" method="POST">
+    <form class="contact-form reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
       <div class="form-success" id="form-success">Thanks &mdash; your message was sent. I&rsquo;ll get back to you soon.</div>
       <div class="form-error" id="form-error" style="display:none; background: rgba(220, 80, 80, 0.12); border: 1px solid rgba(220, 80, 80, 0.5); border-radius: 12px; padding: 16px; margin-bottom: 16px; font-weight: 600;">That didn&rsquo;t send &mdash; please email me directly at <a href="mailto:ahmadhassan.freelancing@gmail.com" style="color:#e8c766">ahmadhassan.freelancing@gmail.com</a> or message me on <a href="https://wa.me/923290602545" target="_blank" rel="noopener" style="color:#e8c766">WhatsApp</a>.</div>
-      <input type="hidden" name="_subject" value="New project enquiry — Ahmad Hassan website">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="hidden" name="access_key" value="636089b6-4150-4fdf-86b1-ca04fc3c3b42">
+      <input type="hidden" name="subject" value="New project enquiry — Ahmad Hassan website">
+      <input type="hidden" name="from_name" value="Portfolio Website">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <div class="form-row">
         <div class="field">
           <label for="f-name">Your name</label>

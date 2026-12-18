@@ -163,9 +163,8 @@ document.addEventListener('keydown', function (e) {
   restart();
 })();
 
-// Contact form: send via FormSubmit AJAX so the visitor stays on the page
-// and gets a clear success / failure message. Delivery to Gmail still
-// requires the one-time FormSubmit activation for this address.
+// Contact form: send via Web3Forms (no activation step — submissions go
+// straight to Gmail). Uses FormData so every named field is sent exactly.
 (function () {
   var form = document.getElementById('contact-form');
   if (!form) return;
@@ -178,23 +177,14 @@ document.addEventListener('keydown', function (e) {
     errBox.style.display = 'none';
     btn.disabled = true;
     btn.textContent = 'Sending…';
-    var data = {
-      name: form.name.value.trim(),
-      email: form.email.value.trim(),
-      project_type: form.project_type.value,
-      message: form.message.value.trim(),
-      _subject: 'New project enquiry — Ahmad Hassan website',
-      _template: 'table',
-      _captcha: 'false',
-      _honey: ''
-    };
-    fetch('https://formsubmit.co/ajax/ahmadhassan.freelancing@gmail.com', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
     })
-      .then(function (res) { if (!res.ok) throw new Error('send failed'); return res.json(); })
-      .then(function () {
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (!data.success) throw new Error(data.message || 'send failed');
         form.reset();
         okBox.classList.add('show');
         okBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
